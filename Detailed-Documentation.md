@@ -13,11 +13,9 @@ Options for each user are:
 * UI - The user can access the UI interactively. For most users, this should be enabled.
 
 ### Authentication methods (local, LDAP, OIDC)
-Local users authenticate against ez2boot directly. The user's password is hashed and stored in the database, and users can of course change their own password. There is no forgot password feature, so if a user forgets their password, the account should be deleted and recreated by an administrator.
-
-LDAP users authenticate against an external directory service, typically a self hosted Microsoft Active Directory. 
-
-OIDC users authenticate against an external cloud based service, typically Microsoft Entra ID (Azure AD).
+* Local users authenticate against ez2boot directly. The user's password is hashed and stored in the database, and users can change their own password. There is no forgot password feature, so if a user forgets their password, the account should be deleted and recreated by an administrator.
+* LDAP users authenticate against an external directory service, typically a self hosted Microsoft Active Directory. 
+* OIDC users authenticate against an external cloud based service, typically Microsoft Entra ID (Azure AD).
 
 ### MFA
 Multifactor Authentication is a per-user configuration for Local and LDAP users, and supports OTP apps such as Microsoft Authenticator or Google Authenticator, where users must scan a QR code with their mobile device. This can be managed by each user, via the user settings (Menu > Settings > MFA). Users will be prompted for their 6 digit code on each login. MFA is not supported for OIDC users, as it is expected that MFA would be implemented by the corporate identity provider during the login redirection. It is not possible to force local/LDAP users to enrol in MFA, so if this is mandatory, OIDC with corporate MFA is the best option.
@@ -120,4 +118,8 @@ if your instance of ez2boot is internet facing, it is recommended to take it off
 
 ### 429 errors
 See rate limiting
+
+## FAQ
+Q: Is there any telemetry included in ez2boot?
+A: No, absolutely none. The only outside call ez2boot makes is to Github to check for new versions. Although this can be blocked.
 
