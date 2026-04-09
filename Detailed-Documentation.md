@@ -58,7 +58,17 @@ LDAP requires manual user provisioning. There is no auto provisioning or group-b
 
 ## OIDC/SSO Integration
 ### Configuration steps
-In Entra ID / Azure AD, create an Enterprise Application. 
+In Entra ID / Azure AD: 
+* Create an Enterprise Application. Add your desired users/groups to this Enterprise Application, via the Manage menu.
+* Go to App Registrations and register the Enterprise Application
+* Still within App Registrations, add a client credential/secret. Note the `secret` value, `Application (client) ID`, and `tenant ID`. At time of writing, these values are all visible from the App Registrations screen.
+
+In ez2boot:
+* Login as an administrator. Menu > Admin Panel > External Auth. From the drop down, select OIDC. Populate the form as below:
+* Issuer URL: https://login.microsoftonline.com/{tenant ID}/v2.0
+* Client ID: {Application (client) ID}
+* Client Secret: {secret}
+* App URL: The URL you use to access ez2boot, with no paths or trailing slashes
 ### User Provisioning
 
 ## Environment Variable Reference
