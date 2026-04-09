@@ -114,7 +114,7 @@ If you have lost access to all administrator accounts for ez2boot, you will need
 * Connect to the database with a tool such as DB Browser and delete the user table, then restart ez2boot.
 * Alternatively, you can just delete the entire database or data directory and start over. Of course, this will result in the loss of all config and audit logs.
 
-if your instance of ez2boot is internet facing, it is recommended to take it offline while this process is undertaken.
+If your instance of ez2boot is internet facing, it is recommended to take it offline while this process is undertaken.
 
 ### 429 errors
 See rate limiting
