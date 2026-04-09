@@ -25,9 +25,9 @@ Multifactor Authentication is a per-user configuration for Local and LDAP users,
 ## Notifications
 ### Supported notification channels
 Notifications are used to inform users about the status of their server sessions. Notification content and scheduling is standardised, however users can select by what medium they want to receive notifications - or not at all. An administrator may choose to supply configurations for users to apply, but administrators cannot override user configurations. Supported notification channels are:
-* Email
+* Email (Authentication optional)
 * Microsoft Teams (Power automate workflow)
-* Telegram
+* Telegram (Bot)
 
 ### Setting up notifications per user
 Once logged in as a user, select Menu > Settings > Notifications. From the drop-down, choose an option and populate the form. It may be necessary to research how to prepare the chosen service to receive notifications from ez2boot, but this is beyond the scope of this guide. Click "Save" when done. Delete the configuration to stop receiving notifications. Only one notification channel can be selected per user. Setting up a second notification channel will overwrite the existing configuration.
@@ -43,21 +43,22 @@ For a good user experience, keep both of these intervals quite short.
 
 ### User notifications
 Users who have opted into notifications will receive periodic notifications about their server session states. Only the session owner is notified. The message content is not customisable and neither are the triggers/intervals. Notifications trigger on the following conditions:
-* Server group is online.
+* All members of the server group have booted and are in operational state.
 * Session for server group is nearing expiry - this is a reminder for the user to extend if they want to.
 * Session has expired - session extension is no longer possible and servers are in the process of shutting down.
-* Server group is offline - this is the final message after a server session is finalised.
+* All members of the server group have shut down - this is the final message after a server session is finalised.
 
 ## LDAP Integration
-
 ### Configuration steps
-
+* Create a service account in Active Directory, no special permissions required.
+* Ensure the ez2boot host has access to the domain controller on the intended port. Both LDAP and LDAPS is supported (389/636).
+* Login to ez2boot as an administrator. Menu > Admin Panel > External Auth. From the drop down, select LDAP. Populate the form and click Save. There is a built-in Test which simply checks whether it's possible to bind to the service account. Ensure that is successful.
 ### User provisioning
+LDAP requires manual user provisioning. There is no auto provisioning or group-based authorisation control. From the User Management section of Admin Panel, select Add User > LDAP. Search for the intended user by UPN. The search function will wildcard search but it will only return the first result, so you may need to be specific with the full UPN if you're searching a large directory. Once the intended user is displayed, click Add User. The user will be added to the User Management display as a standard UI user.
 
 ## OIDC/SSO Integration
-
 ### Configuration steps
-
+In Entra ID / Azure AD, create an Enterprise Application. 
 ### User Provisioning
 
 ## Environment Variable Reference
