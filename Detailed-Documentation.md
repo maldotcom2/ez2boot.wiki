@@ -93,6 +93,9 @@ Some data which is stored in ez2boot is sensitive. This data is encrypted at res
 * LDAP password
 * OIDC secret
 
+### User termination
+If there is a need to immediately revoke user access to the ez2boot, you can toggle the "Active" user control off. Even if the user is logged in, the next request will return forbidden. This is equally relevant for external auth users, as ez2boot does not poll the IDP for each request, only on initial login.
+
 There is a mechanism to rotate the encryption passphase within ez2boot. This feature will decrypt all encrypted values and re-encrypt them using a key derived from the supplied phrase. The process is as follows:
 * It is recommended to backup the sqlite database before doing this. 
 * Open Phrase Rotation from the ez2boot UI. From an admin account, Menu > Admin Panel > Phrase Rotation.
