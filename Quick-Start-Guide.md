@@ -24,7 +24,7 @@ The docker host requires implicit access to cloud credentials. For best results,
 
 ### Operation
 * The app will now be available at `http://localhost:8000` and data will be persisted in a directory named "data" so it will not be lost if the container is replaced. If you receive a login hang on http login, ensure SECURE_COOKIE is set to false. 
-* After account creation and initial login, you should land on the dashboard, where no servers will be visible.
+* You'll be prompted to create a user account. After account creation and initial login, you should land on the dashboard, where no servers will be visible.
 * In your cloud console, tag the servers you want to control with ez2boot. By default, the tag key is "ez2boot" and the tag value is a group name of your choosing.
 * If correctly configured, servers will shortly appear on the dashboard. By default, this will occur in less than 1 minute. Otherwise check the docker logs for errors: `docker logs ez2boot`.
 * Test the functionality by turning off the server via the console, and then use ez2boot to create a session. Ensure the server boots and is displayed as online on the dashboard.
