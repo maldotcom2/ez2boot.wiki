@@ -72,9 +72,20 @@ In ez2boot:
 ### User Provisioning
 OIDC integration has just-in-time provisioning. Users are created in ez2boot when the OIDC user first logs in. Users are created as a standard UI user.
 ## Environment Variable Reference
+For a full list of environment variables which can be used to tweak the behaviour of ez2boot, see [Environment-Variable-Reference](https://github.com/maldotcom2/ez2boot/wiki/Environment-Variable-Reference)
 
 ## Upgrading
+### Notification
+By default, you will be notified within ez2boot when a new version is available. This does require the docker host to have access to Github. You can block internet access with no ill effects other than the loss of the new version notification in the UI. 
+
+### Process 
+Upgrading is simply a process of changing the docker compose yaml to reference the latest version. It is strongly discouraged to use :latest in production, as this will auto-upgrade any time the docker host is restarted, where a new version is available. This is not a controlled or recommended approach. Instead, set a specific version, eg `image: maldotcom2/ez2boot:1.0.0-beta.5`. To upgrade to beta.6, set the image as `image: maldotcom2/ez2boot:1.0.0-beta.6` and run `docker compose up -d`. This will replace the container using the new container image, while preserving data as the data is stored separately. While schema migration is handled internally when the new container image runs for the first time, there is always some risk. It is strongly recommended to perform a backup of the sqlite database before upgrading, so you have a rollback option. That process is beyond the scope of this guide.
 
 ## Troubleshooting
+### Locked out
+If you have lost access to all administrator accounts for ez2boot, you will need to trigger the first time user creation process. This process is invoked when the app starts and detects no users in the database. You can either:
+* Connect to the database with a tool such as DB Browser and delete the user table, then restart ez2boot.
+* Alternatively, you can just delete the entire database or data directory and start over. Of course, this will result in the loss of all config and audit logs.
 
+if your instance of ez2boot is internet facing, it is recommended to take it offline while this process is udnertaken.
 
