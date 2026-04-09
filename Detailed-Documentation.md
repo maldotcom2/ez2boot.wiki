@@ -61,16 +61,16 @@ LDAP requires manual user provisioning. There is no auto provisioning or group-b
 In Entra ID / Azure AD: 
 * Create an Enterprise Application. Add your desired users/groups to this Enterprise Application, via the Manage menu.
 * Go to App Registrations and register the Enterprise Application
-* Still within App Registrations, add a client credential/secret. Note the `secret` value, `Application (client) ID`, and `tenant ID`. At time of writing, these values are all visible from the App Registrations screen.
+* Still within App Registrations, add a client credential/secret. Note the `secret` value, `client ID`, and `tenant ID`. At time of writing, these values are all visible from the App Registrations screen.
 
 In ez2boot:
 * Login as an administrator. Menu > Admin Panel > External Auth. From the drop down, select OIDC. Populate the form as below:
 * Issuer URL: https://login.microsoftonline.com/{tenant ID}/v2.0
-* Client ID: {Application (client) ID}
+* Client ID: {client ID}
 * Client Secret: {secret}
 * App URL: The URL you use to access ez2boot, with no paths or trailing slashes
 ### User Provisioning
-
+OIDC integration has just-in-time provisioning. Users are created in ez2boot when the OIDC user first logs in. Users are created as a standard UI user.
 ## Environment Variable Reference
 
 ## Upgrading
