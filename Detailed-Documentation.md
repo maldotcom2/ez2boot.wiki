@@ -51,6 +51,9 @@ Users who have opted into notifications will receive periodic notifications abou
 * Create a service account in Active Directory, no special permissions required.
 * Ensure the ez2boot host has access to the domain controller on the intended port. Both LDAP and LDAPS is supported (389/636).
 * Login to ez2boot as an administrator. Menu > Admin Panel > External Auth. From the drop down, select LDAP. Populate the form and click Save. There is a built-in Test which simply checks whether it's possible to bind to the service account. Ensure that is successful.
+
+Note that when you return to the config view in ez2boot, the bind password will appear blank. This is a security measure. The bind password is still stored and usable. If you want to update the configuration, you need to re-supply the bind password.
+
 ### User provisioning
 LDAP requires manual user provisioning. There is no auto provisioning or group-based authorisation control. From the User Management section of Admin Panel, select Add User > LDAP. Search for the intended user by UPN. The search function will wildcard search but it will only return the first result, so you may need to be specific with the full UPN if you're searching a large directory. Once the intended user is displayed, click Add User. The user will be added to the User Management display as a standard UI user.
 
@@ -67,6 +70,9 @@ In ez2boot:
 * Client ID: {client ID}
 * Client Secret: {secret}
 * App URL: The URL you use to access ez2boot, with no paths or trailing slashes
+
+Note that when you return to the config view in ez2boot, the client secret will appear blank. This is a security measure. The secret is still stored and usable. If you want to update the configuration, you need to re-supply the secret value.
+
 ### User Provisioning
 OIDC integration has just-in-time provisioning. Users are created in ez2boot when the OIDC user first logs in. Users are created as a standard UI user.
 ## Environment Variable Reference
