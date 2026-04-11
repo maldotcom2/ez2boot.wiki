@@ -30,3 +30,6 @@ The docker host requires implicit access to cloud credentials. For best results,
 * If correctly configured, tagged server(s) will shortly appear on the ez2boot dashboard. By default, this will occur in less than 1 minute. Otherwise check the docker logs for errors: `docker logs ez2boot`.
 * Test the functionality by turning off the server(s) via the cloud console, and then use ez2boot to create a session. Enter a numerical value representing number of hours for the session, eg 1, and click "Start Session". Ensure the server(s) boot and are displayed as online (green icon) on the dashboard. This will take a few minutes. Red icons mean server is offline, and amber represents transition states.
 * When the session expires naturally, ez2boot will shutdown all server(s) in the group. A session can also be ended on-demand via the dashboard, only the original requestor or an admin can end a session.
+
+### More info
+See [Detailed Documentation](https://github.com/maldotcom2/ez2boot/wiki/Detailed-Documentation) for more information.
