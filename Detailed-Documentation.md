@@ -52,7 +52,7 @@ Users who have opted into notifications will receive periodic notifications abou
 * Ensure the ez2boot host has access to the domain controller on the intended port. Both LDAP and LDAPS is supported (389/636).
 * Login to ez2boot as an administrator. Menu > Admin Panel > External Auth. From the drop down, select LDAP. Populate the form and click Save. There is a built-in Test which simply checks whether it's possible to bind to the service account. Ensure that is successful.
 
-Note that when you return to the config view in ez2boot, the bind password will appear blank. This is a security measure. The bind password is still stored and usable. If you want to update the configuration, you need to re-supply the bind password.
+Note that when you return to the config view in ez2boot, the bind password will appear blank. This is a security measure. The bind password is still stored and usable. If you want to update the configuration, you need to re-enter the bind password before saving.
 
 ### User provisioning
 LDAP requires manual user provisioning. There is no auto provisioning or group-based authorisation control. From the User Management section of Admin Panel, select Add User > LDAP. Search for the intended user by UPN. The search function will wildcard search but it will only return the first result, so you may need to be specific with the full UPN if you're searching a large directory. Once the intended user is displayed, click Add User. The user will be added to the User Management display as a standard UI user.
@@ -62,16 +62,17 @@ LDAP requires manual user provisioning. There is no auto provisioning or group-b
 In Entra ID / Azure AD: 
 * Create an Enterprise Application. Add your desired users/groups to this Enterprise Application, via the Manage menu.
 * Go to App Registrations and register the Enterprise Application
-* Still within App Registrations, add a client credential/secret. Note the `secret` value, `client ID`, and `tenant ID`. At time of writing, these values are all visible from the App Registrations screen.
+* Within App Registrations, add a client credential/secret. Note the `secret` value, `client ID`, and `tenant ID` so they can be added to ez2boot in the next steps. At time of writing, these values are all visible from the App Registrations screen. 
+* Within App Registrations, add a "web" redirect URL. The URL should be `{App URL}/ui/auth/oidc/callback`. The App URL is the address you use to access ez2boot. For example if you were testing in localhost it would be `http://localhost:8000/ui/auth/oidc/callback`.
 
 In ez2boot:
 * Login as an administrator. Menu > Admin Panel > External Auth. From the drop down, select OIDC. Populate the form as below:
 * Issuer URL: https://login.microsoftonline.com/{tenant ID}/v2.0
 * Client ID: {client ID}
 * Client Secret: {secret}
-* App URL: The URL you use to access ez2boot, with no paths or trailing slashes
+* App URL: The URL you use to access ez2boot, with no paths or trailing slashes. Must match the App URL provided in App Registrations, minus the callback path. For example if you were testing in localhost on the default port, it would be `http://localhost:8000`.
 
-Note that when you return to the config view in ez2boot, the client secret will appear blank. This is a security measure. The secret is still stored and usable. If you want to update the configuration, you need to re-supply the secret value.
+Note that when you return to the config view in ez2boot, the client secret will appear blank. This is a security measure. The secret is still stored and usable. If you want to update the configuration, you need to re-enter the secret value before saving.
 
 ### User Provisioning
 OIDC integration has just-in-time provisioning. Users are created in ez2boot when the OIDC user first logs in. Users are created as a standard UI user.
