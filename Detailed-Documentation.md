@@ -71,6 +71,8 @@ In ez2boot:
 * Client ID: {client ID}
 * Client Secret: {secret}
 * App URL: The URL you use to access ez2boot, with no paths or trailing slashes. Must match the App URL provided in App Registrations, minus the callback path. For example if you were testing in localhost on the default port, it would be `http://localhost:8000`.
+* Click Save and then use the Test button to verify the Issuer URL is reachable. The Test does not check credential validity.
+* IMPORTANT: You must restart the ez2boot container before the OIDC config will be usable. This needs to be done after any modifications to the config as well. Once restarted, a "Login with SSO" button will be visible on the login page. OIDC users who logout from ez2boot are logged out from the app only, and their browser session with the IDP will persist.
 
 Note that when you return to the config view in ez2boot, the client secret will appear blank. This is a security measure. The secret is still stored and usable. If you want to update the configuration, you need to re-enter the secret value before saving.
 
