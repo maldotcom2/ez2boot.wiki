@@ -1,3 +1,6 @@
+## Intro
+This guide builds on the [Quick Start Guide](https://github.com/maldotcom2/ez2boot/wiki/Quick-Start-Guide), which should be the starting point for deploying ez2boot in the first instance.
+
 ## User Management
 ### Creating and managing users
 As part of initial app setup, an administrator user is created. This administrator user can then create further user accounts from Menu > Admin Panel > User Management > Add User. Here you can create local users and LDAP users. LDAP will be greyed out if an LDAP configuration is not present. 
@@ -89,7 +92,7 @@ Application logging is accessible via CLI on the docker host: `docker logs ez2bo
 
 ## Security
 ### Rate Limiting
-There are two rate limiters, one for public routes such as login operations, and one for private routes requiring authentication. The public routes are the attack surface and therefore a conservative rate limit is applied per-IP. The private rate limiter allows higher throughput for proper application operation.
+There are two rate limiters, one for public routes such as login operations, and one for private routes requiring authentication. The public routes are the attack surface and therefore a conservative rate limit is applied per-IP. The private rate limiter allows higher throughput for proper application operation. These are both adjustable via environment variables.
 
 ### Hashing
 Passwords for local users are hashed using argon2id which is a modern hashing algorithm.
@@ -100,21 +103,22 @@ Some data which is stored in ez2boot is sensitive. This data is encrypted at res
 * LDAP password
 * OIDC secret
 
-### User termination
-If there is a need to immediately revoke user access to ez2boot, you can toggle the "Active" user control off. Even if the user is logged in, the next request will return forbidden. This is equally relevant for external auth users, as ez2boot does not poll the IDP for each request, only on initial login.
-
+### Phrase Rotation
 There is a mechanism to rotate the encryption passphase within ez2boot. This feature will decrypt all encrypted values and re-encrypt them using a key derived from the supplied phrase. The process is as follows:
 * It is recommended to backup the sqlite database before doing this. 
 * Open Phrase Rotation from the ez2boot UI. From an admin account, Menu > Admin Panel > Phrase Rotation.
-* Acknowledge the warning and set a new phrase. The re-encryption operation either succeeds fully, or fails cleanly. 
+* Acknowledge the warning and set a new phrase. The re-encryption operation is atomic - either it succeeds fully, or fails cleanly. 
 * Once complete, immediately set the new phrase against the environment variable `ENCRYPTION_PHRASE` and restart the ez2boot container. 
 * Login and check any notification config. If it loads, the process was successful.
 
+### User termination
+If there is a need to immediately revoke user access to ez2boot, you can toggle the "Active" user control off. Even if the user is logged in, the next request will return forbidden. This is equally relevant for external auth users, as ez2boot does not poll the IDP for each request, only on initial login.
+
 ## Upgrading
 ### Notification
-By default, you will be notified within ez2boot when a new version is available. This does require the docker host to have access to Github. You can block internet access with no ill effects other than the loss of the new version notification in the UI. 
+By default, you will be notified via a small nag at the top of the ez2boot dashboard when a new version is available, and more information is available on the about page. This feature works by polling Github periodically to check for new versions. You can block internet access with no ill effects other than the loss of the new version notification in the UI. You can opt-out of receiving notifications for beta versions via environment variables, if you want.
 
-### Process 
+### Upgrade Process 
 Upgrading is simply a process of changing the docker compose yaml to reference the latest version. It is strongly discouraged to use :latest in production, as this will auto-upgrade any time the docker host is restarted, where a new version is available. This is not a controlled or recommended approach. Instead, set a specific version, eg `image: maldotcom2/ez2boot:1.0.0-beta.5`. To upgrade to beta.6, set the image as `image: maldotcom2/ez2boot:1.0.0-beta.6` and run `docker compose up -d`. This will replace the container using the new container image, while preserving data as the data is stored separately. While schema migration is handled internally when the new container image runs for the first time, there is always some risk. It is strongly recommended to perform a backup of the sqlite database before upgrading, so you have a rollback option. That process is beyond the scope of this guide. After an upgrade, there may be some cache issues causing missing buttons, or odd behaviour. Try pressing ctrl + F5 for a hard refresh.
 
 ## Troubleshooting
@@ -130,5 +134,6 @@ See rate limiting
 
 ## FAQ
 Q: Is there any telemetry included in ez2boot?
+
 A: No, absolutely none. The only outside call ez2boot makes is to Github to check for new versions. Although this can be blocked.
 
